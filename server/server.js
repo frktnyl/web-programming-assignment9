@@ -251,11 +251,6 @@ app.delete("/api/books/:id", async (req, res) => {
   return res.status(204).send();
 });
 
-// Deliberate async error route to verify Express 5 async error handling
-app.get("/api/crash", async (req, res) => {
-  throw new Error("Simulated async failure");
-});
-
 // 404 fallback for unmatched /api routes
 app.use("/api", (req, res) => {
   return res.status(404).json({ error: "Not found" });
